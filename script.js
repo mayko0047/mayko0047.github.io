@@ -26,7 +26,7 @@ const categories = [
   },
   {
     id: "book",
-    title: "COMICS",
+    title: "BOOKS",
     subtitle: "หน้าหนังสือ คอมมิค และอาร์ตบุ๊ก",
     cover: "picture/cat4.webp"
   }
