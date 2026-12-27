@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mayko P.'s Archive</title>
+  <!-- เชื่อมต่อกับไฟล์ CSS เพื่อดึงสไตล์มาใช้ -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ส่วนหัวเว็บ -->
+  <header class="site-header">
+    <div class="header-brand">
+      <img class="site-logo" src="picture/logo.png" alt="โลโก้เว็บ">
+      <div>
+        <h1>MAYKO P.'s ARCHIVE</h1>
+        <p>WHAT WE CREATE WILL OUTLIVE US ALL.</p>
+      </div>
+    </div>
+
+    <div class="search-bar">
+    <input
+      id="search-input"
+      type="search"
+      placeholder="ค้นหาชื่อเรื่อง, ตัวละคร, ปี หรือคำอธิบาย..."
+      aria-label="ค้นหาผลงาน"
+    >
+    <button id="clear-search-btn" type="button" hidden>ล้าง</button>
+  </div>
+  </header>
+
+<div id="home-ticker" class="ticker-box" aria-label="ประกาศอาร์ไคฟ์">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      YSC <span class="c-accentR">348.11 -0.50%</span>
+      <span>•</span>
+      VAIN<span class="c-accentG">141.83 +0.72%</span>
+      <span>•</span>
+      ASCI <span class="c-accentR">481.10 −1.34%</span>
+      <span>•</span>
+      INFR <span class="c-accentR">57.07 -1.60%</span>
+      <span>•</span>
+      ONR<span class="c-accentG">345.67 +0.95%</span>
+      <span>•</span>
+      LUMR<span class="c-accentG">208.16 +0.16%</span>
+    </div>
+    <!-- ทำซ้ำอีกชุดเพื่อต่อลูปให้เนียน (aria-hidden กันอ่านซ้ำ) -->
+    <div class="ticker-group">
+      YSC <span class="c-accentR">348.11 -0.50%</span>
+      <span>•</span>
+      VAIN<span class="c-accentG">141.83 +0.72%</span>
+      <span>•</span>
+      ASCI <span class="c-accentR">481.10 −1.34%</span>
+      <span>•</span>
+      INFR <span class="c-accentR">57.07 -1.60%</span>
+      <span>•</span>
+      ONR<span class="c-accentG">345.67 +0.95%</span>
+      <span>•</span>
+      LUMR<span class="c-accentG">208.16 +0.16%</span>
+    </div>
+  </div>
+</div>
+
+  <!-- ปกยาวเฉพาะหน้าหลัก -->
+  <section id="home-banner" class="home-banner" hidden>
+    <img src="picture/cover.jpg" alt="ภาพปกหน้าหลัก">
+  </section>
+
+  <!-- พื้นที่ว่างสำหรับให้ JS เอา "การ์ดผลงาน" มาหยอดใส่ -->
+  <nav id="toolbar" class="toolbar" hidden>
+    <button id="back-btn" class="back-btn" type="button">← กลับหน้าหมวด</button>
+    <span id="current-category-label" class="current-label"></span>
+  </nav>
+
+ <section id="page-intro" class="page-intro" hidden></section>
+
+  <main id="gallery" class="gallery-grid"></main>
+  
+  <section id="home-footer-note" class="home-footer-note" hidden></section>
+
+<section id="profile-pic" class="profile-pic">
+  <img src="picture/profile.jpg" alt="รูปโปรไฟล์">
+</section>
+
+<section id="sns-link-topic" class="sns-link-topic">
+  <h3>Websites & Social</h3>
+</section>
+
+<div id="sns-link">
+<a class="sns-link" href="https://www.pixiv.net/en/users/9152448" target="_blank" rel="noopener noreferrer">
+  <p>Pixiv: <span class="c-accentW">Mayko P.</span></p>
+</a>
+<a class="sns-link" href="https://x.com/Mayko_0047" target="_blank" rel="noopener noreferrer">
+  <p>X: <span class="c-accentW">@Mayko_0047</span></p>
+</a>
+<a class="sns-link" href="https://mayko0047.carrd.co/" target="_blank" rel="noopener noreferrer">
+  <p>Carrd: <span class="c-accentW">Mayko P.'s Contact</span></p>
+</a>
+</div>
+
+  <!-- หน้าต่างเด้ง (Modal) สำหรับเปิดดูรายละเอียด เวลาคลิกการ์ด -->
+  <dialog id="reader" class="reader-modal">
+    <button id="close-btn" class="close-btn">ปิด [X]</button>
+    <div id="reader-content"></div>
+  </dialog>
+ 
+  <footer class="site-footer">
+    <p>© 2026 By Mayko P. All Rights Reseverd — สงวนลิขสิทธิ์</p>
+  </footer>
+
+  <!-- เชื่อมต่อกับไฟล์ JS (วางไว้ล่างสุดเพื่อให้ HTML โหลดเสร็จก่อน) -->
+  <script src="script.js"></script>
+</body>
+</html>
+

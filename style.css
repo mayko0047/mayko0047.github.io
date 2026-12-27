@@ -1,0 +1,714 @@
+/* 1. ตัวแปรสี (เหมือนไฟล์ Config ธีม) */
+:root {
+  --bg: #131313;
+  --surface: #242424;
+  --text: #e8e8ee;
+  --muted: #9998aa;
+  --accent: #ff5f5f;
+}
+
+/* 1. อังกฤษ + เครื่องหมายพื้นฐาน (ไม่รวมตัวเลข ถ้าอยากแยกตัวเลขด้วย) */
+@font-face {
+  font-family: "ArchiveFont";
+  src: url("fonts/ChakraPetch-Medium.woff2") format("woff2");
+  unicode-range: U+0041-005A, U+0061-007A, U+0020-002F, U+003A-0040, U+005B-0060, U+007B-007E;
+}
+
+/* 2. ตัวเลข (0-9 และสัญลักษณ์เลขพื้นฐาน) */
+@font-face {
+  font-family: "ArchiveFont";
+  src: url("fonts/ChakraPetch-Medium.woff2") format("woff2");
+  unicode-range: U+0030-0039;
+}
+
+/* 3. ภาษาไทย */
+@font-face {
+  font-family: "ArchiveFont";
+  src: url("fonts/ChakraPetch-Medium.woff2") format("woff2");
+  unicode-range: U+0E00-0E7F;
+}
+
+/* 2. รีเซ็ตขนาดกล่องให้คำนวณขอบง่ายขึ้น */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "ArchiveFont", sans-serif;
+  padding: 2rem;
+}
+
+.site-header {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 1rem;
+}
+
+.site-header p {
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+
+/* 3. จัดเรียงการ์ดแบบตาราง (Grid) ที่ยืดหยุ่นตามขนาดจอ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery-grid.illustration-grid {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+/* 4. หน้าตาของการ์ดแต่ละใบ */
+.card {
+  background-color: var(--surface);
+  border-radius: 8px;
+  overflow: hidden; /* ตัดส่วนรูปที่ล้นกรอบโค้ง */
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px); /* เด้งขึ้นเล็กน้อยเวลาเอาเมาส์ชี้ */
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover; /* ครอปรูปให้เต็มกรอบโดยไม่เบี้ยว */
+  display: block;
+}
+
+.card-body {
+  padding: 1rem;
+}
+
+.card-type {
+  font-size: 0.75rem;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.card-title {
+  margin-top: 0.3rem;
+  font-size: 1.1rem;
+}
+
+/* 5. หน้าต่างป๊อปอัป (Modal) */
+.reader-modal {
+  margin: auto;
+  width: min(600px, 90vw);
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+/* พื้นหลังมืดด้านหลังป๊อปอัป */
+.reader-modal::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.reader-modal img {
+  width: 100%;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.reader-modal {
+  scrollbar-width: auto; /* auto | thin | none */
+  scrollbar-color: #ff5f5f #16161c; /* สีตัวเลื่อน (thumb) / สีราง (track) */
+}
+
+.close-btn {
+  float: right;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid #444;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+.story-body .story-p {
+  line-height: 1.85;
+  margin-bottom: 1rem;
+  text-indent: 1.5em; /* ย่อหน้าแบบงานเขียนไทย/นิยาย (ถ้าไม่อยากได้ให้ลบออก) */
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.back-btn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  border-color: var(--accent);
+}
+
+.current-label {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+/* บังคับซ่อนจริง ๆ แม้จะมี display: flex */
+.toolbar[hidden] {
+  display: none;
+}
+
+/* กลุ่มย่อยแต่ละช่วงเวลา (เช่น 2025 ARTWORKS, 2026 ARTWORKS) */
+.work-group {
+  margin-bottom: 2.25rem;
+}
+
+.group-heading {
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-bottom: 0.45rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #444; /* เส้นใต้หัวข้อย่อย */
+  color: var(--text);
+}
+
+/* แคปชั่นสั้น ๆ ใต้หัวข้อหรือใต้รูป (ใช้ซ้ำได้ทั่วเว็บ) */
+.caption {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.page-intro {
+  max-width: 72ch;
+  margin-inline: auto;   /* ดันกล่องให้อยู่ตรงกลางแนวนอน */
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: none solid #2b2b36;
+  max-width: 72ch; /* กันบรรทัดยาวเกินไป อ่านสบายตา */
+  text-align: center;
+}
+
+.page-intro .story-p {
+  text-indent: 0;        /* กันย่อหน้าไทยเอียงแปลก ๆ เวลาจัดกึ่งกลาง */
+}
+
+.page-intro[hidden] {
+  display: none;
+}
+
+.page-intro .story-p {
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.85;
+  margin-bottom: 0.85rem;
+}
+
+.page-intro .story-p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* การ์ดแบบโปรไฟล์วงกลม (ใช้เฉพาะหมวด Characters) */
+
+.card--character {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.card--character:hover {
+  border-color: transparent;
+  transform: none;
+}
+
+.card--character .char-avatar {
+  width: 170px;
+  aspect-ratio: 1 / 1; /* บังคับสี่เหลี่ยมจัตุรัสก่อนตัดเป็นวงกลม */
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;/* กันหัวตัวละครโดนตัด */
+  border: 2px solid #444;
+  display: block;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.card--character:hover .char-avatar {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  transform: scale(1.3);
+}
+
+.card--character .card-body {
+  padding: 0.85rem 0.25rem 0;
+}
+
+.card--character .card-title {
+  margin-top: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.card--character .char-caption {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-top: 0.25rem;
+}
+
+/* การ์ดใหญ่แนวนอนสำหรับข้อมูลโลก */
+.world-banner {
+  background-color: var(--surface);
+  border: 1px solid #3a3a48;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.world-banner:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.world-banner__img {
+  width: 100%;
+  aspect-ratio: 21 / 9; /* สัดส่วนแนวนอนกว้าง */
+  max-height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.world-banner__bar {
+  background-color: #2b2b33; /* แถบด้านล่างตามสเก็ตช์ */
+  padding: 0.85rem 1.15rem;
+}
+
+.world-banner__title {
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.world-banner__caption {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* กันล้นเกิน 1 บรรทัด */
+}
+
+/* หัวข้อคั่นก่อนกริดตัวละครวงกลม */
+.sub-heading {
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.reader-modal {
+  width: min(920px, 94vw);
+}
+
+.reader-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.reader-nav,
+.reader-modes {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.reader-controls button {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+}
+
+.reader-controls button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.reader-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* พื้นที่แสดงหน้าหนังสือ */
+.reader-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.reader-stage.is-spread {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.reader-stage img {
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+  object-fit: contain;
+  background: #0b0b0e;
+  border-radius: 4px;
+  margin-bottom: 0;
+}
+
+/* กล่องเรื่องย่อใต้ชื่อเรื่อง */
+.reader-synopsis {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  display: -webkit-box;
+  -webkit-line-clamp: 5; /* จำกัดอารมณ์ประมาณ 4-5 บรรทัด */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ถ้าเปิดอ่านแบบมี bodyFile ยาวจริง ๆ ให้ไม่ตัดบรรทัด */
+.story-body .story-p {
+  line-height: 1.85;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 700px) {
+  .reader-stage.is-spread {
+    grid-template-columns: 1fr; /* จอมือถือพับกลับเป็นคอลัมน์เดียว */
+  }
+}
+
+/* กริดเฉพาะหมวด Characters */
+.gallery-grid.characters-grid {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 190px));
+  gap: 0.75rem 2rem; /* แถวบน-ล่าง / ซ้าย-ขวา */
+  justify-content: center; /* จัดกลุ่มวงกลมให้อยู่กึ่งกลางแถว */
+}
+
+/* ถ้าอยากให้ตัวการ์ดกระชับขึ้นอีก */
+.card--character {
+  padding: 0.25rem;
+}
+
+.card--character .char-avatar {
+  width: 180px; /* ปรับขนาดวงกลมได้ตามต้องการ */
+}
+
+.reader-stage:not(.is-spread) img {
+  width: auto;           /* ไม่บังคับยืดเต็มความกว้างกรอบถ้าอยากคุมขนาดเอง */
+  max-width: 100%;
+  max-height: 100vh;
+  margin-inline: auto;   /* กันชิดซ้ายซ้ำอีกชั้น */
+}
+
+/* ปุ่มปิดให้จัดด้วย flex แทน float (ถ้าปุ่มอยู่ใน #reader ให้จัด .reader-modal เป็น flex column) */
+.reader-modal {
+  display: flex;
+  flex-direction: column;
+}
+
+.reader-modal:not([open]) {
+  display: none; /* สำคัญมาก: กัน <dialog> โผล่ค้างตอนปิด */
+}
+
+.close-btn {
+  align-self: flex-end; /* อยู่ขวาบนโดยไม่ใช้ float */
+  float: none;
+  margin-bottom: 0.75rem;
+}
+
+/* จัดโลโก้ + ชื่อเว็บให้อยู่แถวเดียวกัน */
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.site-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain; /* ใช้ cover ถ้าอยากให้เต็มกรอบแบบครอป */
+  border-radius: 8px;  /* เปลี่ยนเป็น 50% ถ้าอยากได้โลโก้วงกลม */
+  flex-shrink: 0;
+}
+
+/* ปกยาวเฉพาะหน้าหลัก */
+.home-banner {
+  margin-bottom: 1.5rem;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #2b2b36;
+}
+
+.home-banner[hidden] {
+  display: none;
+}
+
+.home-banner img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 21 / 6; /* ปรับความยาว/ความสูงปกได้ตามรูปจริง */
+  max-height: 280px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 1. การ์ดหมวดหมู่เฉพาะหน้าหลัก: สี่เหลี่ยมผืนผ้าแนวตั้ง */
+.card--category {
+  overflow: hidden;
+}
+
+.card--category img {
+  width: 100%;
+  height: auto;          /* ยกเลิก height: 180px เดิม */
+  aspect-ratio: 2 / 2.5;   /* สัดส่วนแนวตั้ง ปรับเป็น 2 / 3 หรือ 4 / 5 ได้ */
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 2. การ์ดหน้า Illustration: สี่เหลี่ยมจัตุรัส ไม่มีแถบชื่อ/แคปชั่น */
+.card--illustration {
+  aspect-ratio: 1 / 1;
+  padding: 0;
+}
+
+.card--illustration img {
+  width: 100%;
+  height: 100%;          /* ยกเลิก height: 180px เดิม */
+  object-fit: cover;
+  display: block;
+}
+
+.card--illustration .card-body {
+  display: none;         /* ซ่อนแถบข้อความบนการ์ด แต่ข้อมูลใน item ยังอยู่ */
+}
+
+.search-bar { /* แถบค้นหาผลงาน */
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+}
+
+.search-bar input {
+  flex: 1;
+  max-width: 420px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.95rem;
+}
+
+.search-bar input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.search-bar button {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between; /* โลโก้+ชื่ออยู่ซ้าย ช่องค้นหาอยู่ขวา */
+  align-items: center;           /* กึ่งกลางแนวตั้งในระนาบเดียวกัน */
+  gap: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 1rem;
+}
+
+.site-header .search-bar {
+  margin-bottom: 0;              /* ลบระยะดันล่างของเวอร์ชันเดิม */
+  flex-shrink: 0;
+}
+
+.site-header .search-bar input {
+  width: 360px;                  /* ปรับความกว้างตามชอบ */
+  max-width: 45vw;
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    flex-direction: column;      /* จอแคบให้พับลงมาอยู่คนละแถว */
+    align-items: stretch;
+  }
+
+  .site-header .search-bar input {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.site-footer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #333;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.home-footer-note {
+  max-width: 72ch;
+  margin: 2rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid #2b2b36;
+}
+
+.home-footer-note[hidden] {
+  display: none;
+}
+
+.home-footer-note .story-p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.85;
+  margin-bottom: 0.85rem;
+  text-align: center;
+}
+
+.profile-pic {
+  display: flex;
+  padding-top: 1.25rem;
+  justify-content: center; /* กลางแนวนอน */
+  align-items: center;     /* กลางแนวตั้ง (ถ้ามีสูงกำหนด) */
+}
+
+.profile-pic img {
+  width: 240px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  object-fit: cover;         /* แนะนำให้ใส่คู่กัน เพื่อไม่ให้รูปเบี้ยวตอนตัดวงกลม */
+  object-position: center;
+}
+
+.profile-pic[hidden] {
+  display: none;
+}
+
+.sns-link-topic {
+  color: #ffffff;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  padding-top: 1.25rem;
+  padding-bottom: 0.5rem;
+  text-align: center;
+}
+
+.sns-link {
+  color:#ff287a;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  text-align: center;
+}
+
+.ticker-box {
+  overflow: hidden;                  /* ซ่อนส่วนที่ล้นกรอบ */
+  border: 1px solid #3a3a48;
+  border-radius: 6px;
+  padding: 0.55rem 0;
+  margin-bottom: 1.5rem;
+  white-space: nowrap;               /* บังคับให้อยู่บรรทัดเดียว */
+}
+
+.ticker-box[hidden] {
+  display: none;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 18s linear infinite;
+}
+
+.ticker-group {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-right: 1.25rem;            /* เว้นระยะรอยต่อระหว่าง 2 ชุดให้เท่ากัน */
+}
+
+/* เอาเมาส์ชี้แล้วหยุดอ่านได้ */
+.ticker-box:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* เคารพการตั้งค่าลดแอนิเมชันของเครื่อง */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+.c-accentR {
+  color: #ff3737;
+}
+
+.c-accentG {
+  color: #18ff8c;
+}
+
+.c-accentW {
+  color: #e8e8ee;
+}
