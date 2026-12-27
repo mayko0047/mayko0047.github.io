@@ -37,7 +37,7 @@ const worldInfos = {
   SYNTARCH: {
     title: "ฐานข้อมูลโลก: SYNTARCH",
     caption: "แคปชั่นโดยสังเขปประมาณหนึ่งบรรทัดของโลกนี้",
-    cover: "picture/SYNworld.jpg",
+    cover: "picture/SYNworld.webp",
     bodyFile: "stories/char-a.txt",
     type: "World Lore"
   },
@@ -65,7 +65,7 @@ const works = [
     categoryId: "illustration",
     group: "2025 ARTWORKS",
     title: "Songkran Festival 2025",
-    cover: "picture/IL2025_1.jpg",
+    cover: "picture/IL2025_1.webp",
     description: "บันทึกแนวคิดแสงสีและโครงสร้างตึกสำหรับฉากเปิดเรื่อง"
   },
   {
@@ -73,7 +73,7 @@ const works = [
     categoryId: "illustration",
     group: "2025 ARTWORKS",
     title: "Astraea",
-    cover: "picture/IL2025_2.jpg",
+    cover: "picture/IL2025_2.webp",
     description: "ลองโทนสีเงาแบบแข็ง"
   },
   {
@@ -81,7 +81,7 @@ const works = [
     categoryId: "illustration",
     group: "2026 ARTWORKS",
     title: "Creator's Record",
-    cover: "picture/IL2026_1.jpg",
+    cover: "picture/IL2026_1.webp",
     description: "ลองโทนสีเงาแบบแข็ง"
   },
   {
@@ -89,7 +89,7 @@ const works = [
     categoryId: "illustration",
     group: "2026 ARTWORKS",
     title: "Corpora",
-    cover: "picture/IL2026_2.jpg",
+    cover: "picture/IL2026_2.webp",
     description: "ลองโทนสีเงาแบบแข็ง"
   },
   {
@@ -97,7 +97,7 @@ const works = [
     categoryId: "illustration",
     group: "2026 ARTWORKS",
     title: "Corpo Goddess",
-    cover: "picture/IL2026_3.jpg",
+    cover: "picture/IL2026_3.webp",
     description: "ลองโทนสีเงาแบบแข็ง"
   },
   {
@@ -106,7 +106,7 @@ const works = [
     group: "SYNTARCH",
     title: "ASCI",
     caption: "caption สั้น ๆ ของตัวละคร",
-    cover: "picture/SYNchar1.jpg",
+    cover: "picture/SYNchar1.webp",
     bodyFile: "stories/char-a.txt"
   },
   {
@@ -115,7 +115,7 @@ const works = [
     group: "SYNTARCH",
     title: "VAINGLORIA",
     caption: "caption สั้น ๆ ของตัวละคร",
-    cover: "picture/SYNchar2.jpg",
+    cover: "picture/SYNchar2.webp",
     bodyFile: "stories/char-a.txt"
   },
   {
@@ -124,7 +124,7 @@ const works = [
     group: "SYNTARCH",
     title: "InFra",
     caption: "caption สั้น ๆ ของตัวละคร",
-    cover: "picture/SYNchar3.jpg",
+    cover: "picture/SYNchar3.webp",
     bodyFile: "stories/char-a.txt"
   },
   {
@@ -203,14 +203,14 @@ const works = [
     categoryId: "book",
     group: "SYNTARCH",
     title: "ได้โปรดช่วยบริษัทด้วยค่ะ",
-    cover: "picture/FixingASCI_cover.jpg",
+    cover: "picture/FixingASCI_cover.webp",
     synopsis: "เรื่องย่อประมาณ 4 บรรทัดของเล่มนี้ เล่าถึงจุดเริ่มต้นของพื้นที่เก็บข้อมูลและตัวละครหลักที่ต้องรับมือกับความทรงจำเก่า สามารถใส่ข้อความยาวพอประมาณให้ตัดบรรทัดได้ตามความกว้างกรอบอ่าน",
     pages: [
-      "picture/FixingASCI_p00.jpg",
-      "picture/FixingASCI_p01.jpg",
-      "picture/FixingASCI_p02.jpg",
-      "picture/FixingASCI_p03.jpg",
-      "picture/FixingASCI_p04.jpg",
+      "picture/FixingASCI_p00.webp",
+      "picture/FixingASCI_p01.webp",
+      "picture/FixingASCI_p02.webp",
+      "picture/FixingASCI_p03.webp",
+      "picture/FixingASCI_p04.webp",
     ]
   }
 ];
