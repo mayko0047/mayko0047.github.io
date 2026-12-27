@@ -8,16 +8,15 @@ const categories = [
   {
     id: "illustration",
     title: "ILLUSTRATIONS",
-    subtitle: "แกลเลอรีภาพวาดและสเก็ตช์",
+    subtitle: "แกลลอรี่รวมผลงานภาพวาด",
     cover: "picture/cat1.webp",
-    introText: "ภาพวาด"
   },
   {
     id: "characters",
     title: "CHARACTERS",
-    subtitle: "ตัวละคร",
+    subtitle: "ตัวละครออริจินัล",
     cover: "picture/cat2.webp",
-    introText: "ข้อมูลตัวละคร"
+    introText: "ORIGINAL CHARACTERS LORES & WORLDBUILDING"
   },
   {
     id: "story",
@@ -28,7 +27,7 @@ const categories = [
   {
     id: "book",
     title: "COMICS",
-    subtitle: "หน้าหนังสือ คอมมิก และอาร์ตบุ๊ก",
+    subtitle: "หน้าหนังสือ คอมมิค และอาร์ตบุ๊ก",
     cover: "picture/cat4.webp"
   }
 ];
@@ -36,16 +35,23 @@ const categories = [
 const worldInfos = {
   SYNTARCH: {
     title: "ฐานข้อมูลโลก: SYNTARCH",
-    caption: "แคปชั่นโดยสังเขปประมาณหนึ่งบรรทัดของโลกนี้",
+    caption: "ในอนาคตอันไกลโพ้น ทุนนิยมขยายอิทธิพลไปถึึงนิคมอวกาศ มีเหล่ามนุษย์ผู้สละกายเนื้อเป็นร่างสถิตของจิตวิญญาณบริษัท",
     cover: "picture/SYNworld.webp",
-    bodyFile: "stories/char-a.txt",
+    bodyFile: "stories/syntarch-world-lore.txt",
+    type: "World Lore"
+  },
+  VILLAINESS: {
+    title: "ฐานข้อมูลโลก: VILLAINESS OF THE GALAXY",
+    caption: "จักรวาลตกอยู่ใต้เงามืดของเหล่าวายร้าย ทั้งบริษัทมหาอำนาจ จักรกลสยองขวัญ ตัวตนจากต่างมิติ เมื่อไม่เหลือฮีโร่ให้ต่อกร วายร้ายบางส่วนหันมาร่วมมือกันเพื่อแผนการที่ยิ่งใหญ่กว่าเดิม",
+    cover: "picture/syntarch41.webp",
+    bodyFile: "stories/coming-soon.txt",
     type: "World Lore"
   },
   EPSILON: {
     title: "ฐานข้อมูลโลก: EPSILON UNCOMPUTE",
-    caption: "แคปชั่นโดยสังเขปประมาณหนึ่งบรรทัดของโลกนี้",
-    cover: "picture/EUworld.jpg",
-    bodyFile: "stories/char-a.txt",
+    caption: "สองซูเปอร์คอมพิวเตอร์ได้ร่วมกันก่อกบฏยึดครองโลก มนุษยชาติที่เหลือรอดเพียง 1% ต้องดิ้นรนต่อสู้ท่ามกลางความสิ้นหวัง",
+    cover: "picture/EUworld.webp",
+    bodyFile: "stories/epsilon-world-lore.txt",
     type: "World Lore"
   }
 };
@@ -53,8 +59,15 @@ const worldInfos = {
 const groupOrder = [
   "2026 ARTWORKS",
   "2025 ARTWORKS",
-  "SKETCHES",
+  "2024 ARTWORKS",
+  "2023 ARTWORKS",
+  "2022 ARTWORKS",
+  "เรื่องสั้นออริจินัล HORROR RULES",
+  "งานแปล",
+  "BOOK SAMPLE",
+  "OLD WORKS",
   "SYNTARCH",
+  "VILLAINESS OF THE GALAXY",
   "EPSILON",
   "OTHER"
 ];
@@ -66,7 +79,7 @@ const works = [
     group: "2025 ARTWORKS",
     title: "Songkran Festival 2025",
     cover: "picture/IL2025_1.webp",
-    description: "บันทึกแนวคิดแสงสีและโครงสร้างตึกสำหรับฉากเปิดเรื่อง"
+    description: "Kythera as Nang Songkarn."
   },
   {
     id: "art-2",
@@ -74,7 +87,31 @@ const works = [
     group: "2025 ARTWORKS",
     title: "Astraea",
     cover: "picture/IL2025_2.webp",
-    description: "ลองโทนสีเงาแบบแข็ง"
+    description: "Even though the world is moving so fast, you're still there looking after me."
+  },
+  {
+    id: "art-9",
+    categoryId: "illustration",
+    group: "2025 ARTWORKS",
+    title: "Alien Ascension",
+    cover: "picture/alien682.webp",
+    description: "Astraea ver. Alien AU."
+  },
+  {
+    id: "art-10",
+    categoryId: "illustration",
+    group: "2025 ARTWORKS",
+    title: "Halloween2025",
+    cover: "picture/ssf63.webp",
+    description: "Shintani"
+  },
+  {
+    id: "art-11",
+    categoryId: "illustration",
+    group: "2025 ARTWORKS",
+    title: "Halloween2025",
+    cover: "picture/ssf64.webp",
+    description: "Oneiro"
   },
   {
     id: "art-3",
@@ -82,7 +119,7 @@ const works = [
     group: "2026 ARTWORKS",
     title: "Creator's Record",
     cover: "picture/IL2026_1.webp",
-    description: "ลองโทนสีเงาแบบแข็ง"
+    description: "Art book cover."
   },
   {
     id: "art-4",
@@ -90,7 +127,7 @@ const works = [
     group: "2026 ARTWORKS",
     title: "Corpora",
     cover: "picture/IL2026_2.webp",
-    description: "ลองโทนสีเงาแบบแข็ง"
+    description: "So, God forbid I'm seen just as an average human being. I mean, imagine if antagonists lacked any evil scheme."
   },
   {
     id: "art-5",
@@ -98,113 +135,328 @@ const works = [
     group: "2026 ARTWORKS",
     title: "Corpo Goddess",
     cover: "picture/IL2026_3.webp",
-    description: "ลองโทนสีเงาแบบแข็ง"
+    description: "Astraea & Eluriah"
   },
+ {
+    id: "art-6",
+    categoryId: "illustration",
+    group: "2026 ARTWORKS",
+    title: "Villainess of the Galaxy",
+    cover: "picture/syntarch41.webp",
+    description: "My favorite piece of 2026."
+  },
+ 
+   {
+    id: "art-8",
+    categoryId: "illustration",
+    group: "2026 ARTWORKS",
+    title: "Fairchild",
+    cover: "picture/SYNchar6.webp",
+    description: "We started it all."
+  },
+  {
+    id: "art-13",
+    categoryId: "illustration",
+    group: "2024 ARTWORKS",
+    title: "Oneiro",
+    cover: "picture/ssf7.webp",
+    description: "The evil corporation."
+  },
+  {
+    id: "art-14",
+    categoryId: "illustration",
+    group: "2024 ARTWORKS",
+    title: "Kythera",
+    cover: "picture/ssf8.webp",
+    description: "The eldritch supercomputer."
+  },
+  {
+    id: "art-15",
+    categoryId: "illustration",
+    group: "2024 ARTWORKS",
+    title: "Minerva",
+    cover: "picture/ssf9.webp",
+    description: "The cursed spaceship."
+  },
+  {
+    id: "art-16",
+    categoryId: "illustration",
+    group: "2024 ARTWORKS",
+    title: "Shintani",
+    cover: "picture/ssf29.webp",
+    description: "The industrial sovereign."
+  },
+  {
+    id: "art-17",
+    categoryId: "illustration",
+    group: "2024 ARTWORKS",
+    title: "Year of Snakes",
+    cover: "picture/ssf39.webp",
+    description: "Shintani."
+  },
+ {
+    id: "art-18",
+    categoryId: "illustration",
+    group: "2023 ARTWORKS",
+    title: "Machine God",
+    cover: "picture/EUchar1.webp",
+    description: "Independence"
+  },
+  {
+    id: "art-19",
+    categoryId: "illustration",
+    group: "2023 ARTWORKS",
+    title: "Bellum internecinum",
+    cover: "picture/EUchar2.webp",
+    description: "Master Computer"
+  },
+  {
+    id: "art-20",
+    categoryId: "illustration",
+    group: "2023 ARTWORKS",
+    title: "River",
+    cover: "picture/EUchar3.webp",
+    description: "Soon to become meat calculator."
+  },
+  {
+    id: "art-21",
+    categoryId: "illustration",
+    group: "2023 ARTWORKS",
+    title: "HBD to me!",
+    cover: "picture/HBD2023.webp",
+    description: "Early design of Independence & Master Computer."
+  },
+  {
+    id: "art-22",
+    categoryId: "illustration",
+    group: "2023 ARTWORKS",
+    title: "Happy New Year 2024",
+    cover: "picture/HNY2024.webp",
+    description: "Yayy."
+  },
+{
+    id: "art-24",
+    categoryId: "illustration",
+    group: "2022 ARTWORKS",
+    title: "Fatal Dance",
+    cover: "picture/092.webp",
+    description: "What if we kiss inside a nuclear reactor?"
+  },
+  {
+    id: "art-25",
+    categoryId: "illustration",
+    group: "2022 ARTWORKS",
+    title: "Cosmic Liquidators",
+    cover: "picture/CL_32.webp",
+    description: "I can't remember her name."
+  },
+  {
+    id: "art-26",
+    categoryId: "illustration",
+    group: "2022 ARTWORKS",
+    title: "HNY2023",
+    cover: "picture/HNY2023.webp",
+    description: "Catherine & Noah"
+  },
+  {
+    id: "art-27",
+    categoryId: "illustration",
+    group: "2022 ARTWORKS",
+    title: "Uninvited",
+    cover: "picture/oleksiy5.webp",
+    description: "Oleksiy"
+  },
+  {
+    id: "art-28",
+    categoryId: "illustration",
+    group: "2022 ARTWORKS",
+    title: "Tanaka & Masato",
+    cover: "picture/tanaka_san22.webp",
+    description: "From original novel: Mr.Kaiju And How To (Not) Destroy The World."
+  },
+
   {
     id: "char-1",
     categoryId: "characters",
     group: "SYNTARCH",
     title: "ASCI",
-    caption: "caption สั้น ๆ ของตัวละคร",
+    caption: "บริษัทผลิตหน่วยประมวลผลผู้เป็นที่สองตลอดกาล",
     cover: "picture/SYNchar1.webp",
-    bodyFile: "stories/char-a.txt"
+    bodyFile: "stories/asci.txt"
   },
   {
     id: "char-2",
     categoryId: "characters",
     group: "SYNTARCH",
     title: "VAINGLORIA",
-    caption: "caption สั้น ๆ ของตัวละคร",
+    caption: "ไอดอลแห่งยุคสมัยที่ซ่อนความลับเอาไว้",
     cover: "picture/SYNchar2.webp",
-    bodyFile: "stories/char-a.txt"
+    bodyFile: "stories/vaingloria.txt"
   },
   {
     id: "char-3",
     categoryId: "characters",
     group: "SYNTARCH",
     title: "InFra",
-    caption: "caption สั้น ๆ ของตัวละคร",
+    caption: "อดีตราชินีผู้ต้องการทวงบัลลังก์",
     cover: "picture/SYNchar3.webp",
-    bodyFile: "stories/char-a.txt"
+    bodyFile: "stories/infra.txt"
   },
   {
     id: "char-4",
     categoryId: "characters",
     group: "SYNTARCH",
     title: "YUU",
-    caption: "caption สั้น ๆ ของตัวละคร",
-    cover: "picture/SYNchar4.jpg",
-    bodyFile: "stories/char-a.txt"
+    caption: "เทพเจ้าแห่งซิลิคอนผู้ไม่เคลื่อนไหว",
+    cover: "picture/SYNchar4.webp",
+    bodyFile: "stories/yuu.txt"
   },
   {
     id: "char-5",
     categoryId: "characters",
     group: "SYNTARCH",
     title: "Aether",
-    caption: "caption สั้น ๆ ของตัวละคร",
-    cover: "picture/SYNchar5.jpg",
-    bodyFile: "stories/char-a.txt"
+    caption: "ผู้หลงใหลในศาสตร์แห่งแสงอัลตราไวโอเลต",
+    cover: "picture/SYNchar5.webp",
+    bodyFile: "stories/aether.txt"
   },
   {
     id: "char-9",
     categoryId: "characters",
     group: "SYNTARCH",
     title: "Fairchild",
-    caption: "caption สั้น ๆ ของตัวละคร",
-    cover: "picture/SYNchar6.jpg",
-    bodyFile: "stories/char-a.txt"
+    caption: "จิตวิญญาณหลงยุคสมัย",
+    cover: "picture/SYNchar6.webp",
+    bodyFile: "stories/fairchild.txt"
   },
   {
     id: "char-10",
     categoryId: "characters",
     group: "SYNTARCH",
     title: "SPEC & Arcas",
-    caption: "caption สั้น ๆ ของตัวละคร",
-    cover: "picture/SYNchar7.jpg",
-    bodyFile: "stories/char-a.txt"
+    caption: "บริษัทเทรดดิ้งที่ยังมีลมหายใจ",
+    cover: "picture/SYNchar7.webp",
+    bodyFile: "stories/spec-arcas.txt"
   },
+{
+    id: "char-11",
+    categoryId: "characters",
+    group: "SYNTARCH",
+    title: "YUU-2 [JIA]",
+    caption: "ร่างทรงแห่งดาวซิลิคอน",
+    cover: "picture/SYNchar8.webp",
+    bodyFile: "stories/yuu2.txt"
+  },
+  {
+    id: "char-12",
+    categoryId: "characters",
+    group: "VILLAINESS",
+    title: "ONEIRO",
+    caption: "The Evil Corporation",
+    cover: "picture/ssf7.webp",
+    bodyFile: "stories/oneiro.txt"
+  },
+{
+    id: "char-13",
+    categoryId: "characters",
+    group: "VILLAINESS",
+    title: "KYTHERA",
+    caption: "The Eldritch Supercomputer",
+    cover: "picture/ssf8.webp",
+    bodyFile: "stories/kythera.txt"
+  },
+  {
+    id: "char-14",
+    categoryId: "characters",
+    group: "VILLAINESS",
+    title: "MINERVA",
+    caption: "The Cursed Spaceship",
+    cover: "picture/ssf9.webp",
+    bodyFile: "stories/minerva.txt"
+  },
+  {
+    id: "char-15",
+    categoryId: "characters",
+    group: "VILLAINESS",
+    title: "SHINTANI",
+    caption: "The Industrial Sovereign",
+    cover: "picture/ssf29.webp",
+    bodyFile: "stories/shintani.txt"
+  },
+
+
   {
     id: "char-6",
     categoryId: "characters",
     group: "EPSILON",
     title: "INDEPENDENCE",
-    caption: "caption สั้น ๆ ของตัวละคร",
-    cover: "picture/EUchar1.jpg",
-    bodyFile: "stories/char-a.txt"
+    caption: "เทพเจ้าจักรกลผู้โหดเหี้ยม",
+    cover: "picture/EUchar1.webp",
+    bodyFile: "stories/independence.txt"
   },
   {
     id: "char-7",
     categoryId: "characters",
     group: "EPSILON",
     title: "MASTERCOMPUTER",
-    caption: "caption สั้น ๆ ของตัวละคร",
-    cover: "picture/EUchar2.jpg",
-    bodyFile: "stories/char-a.txt"
+    caption: "คอมพิวเตอร์ผู้เกลียดชังมนุษย์",
+    cover: "picture/EUchar2.webp",
+    bodyFile: "stories/mastercomputer.txt"
   },
   {
     id: "char-8",
     categoryId: "characters",
     group: "EPSILON",
     title: "RIVER",
-    caption: "caption สั้น ๆ ของตัวละคร",
-    cover: "picture/EUchar3.jpg",
-    bodyFile: "stories/char-a.txt"
+    caption: "เด็กสาวผู้หลบหนี",
+    cover: "picture/EUchar3.webp",
+    bodyFile: "stories/river.txt"
   },
   {
     id: "story-1",
     categoryId: "story",
-    group: "เรื่องสั้นซีรีส์ NETHER VALLEY",
-    title: "Part1: คู่มือการทำงานในโรงไฟฟ้าเนเธอร์แวลลีย์",
+    group: "เรื่องสั้นออริจินัล HORROR RULES",
+    title: "ซีรีส์ Nether Valley ตอน 1: คู่มือการทำงานในโรงไฟฟ้าเนเธอร์แวลลีย์",
+    caption: "ยินดีต้อนรับสู่การทำงานในตำแหน่งวิศวกรควบคุมเตาปฏิกรณ์ของโรงไฟฟ้าเนเธอร์แวลลีย์",
     cover: "picture/nether1.webp",
     bodyFile: "stories/nether-valley1.txt"
   },
+   {
+    id: "story-2",
+    categoryId: "story",
+    group: "เรื่องสั้นออริจินัล HORROR RULES",
+    title: "ซีรีส์ Nether Valley ตอน 2: กฎของเจ้าหน้าที่ตรวจตราชุมชนเนเธอร์แวลลีย์",
+    caption: "งานของคุณคือการออกรถตรวจตรารอบนอกเมืองในช่วงกลางคืน",
+    cover: "picture/nether1.webp",
+    bodyFile: "stories/nether-valley2.txt"
+  },
+   {
+    id: "story-3",
+    categoryId: "story",
+    group: "เรื่องสั้นออริจินัล HORROR RULES",
+    title: "ผมเจอ AI วาดรูปที่แปลกสุด ๆ",
+    caption: "ช่วงนี้ผมกำลังสนใจเรื่องงานศิลปะจาก AI และผมไปเจอบางอย่างเข้า",
+    cover: "picture/nebu1a2.webp",
+    bodyFile: "stories/nebu1a.txt"
+  },
+   {
+    id: "story-4",
+    categoryId: "story",
+    group: "งานแปล",
+    title: "I Have No Mouth And I Must Scream แปลไทย",
+    caption: "ต้นฉบับจากเรื่องสั้นโดย Harlan Elison (1967)",
+    cover: "picture/ihnmaims65.webp",
+    bodyFile: "stories/ihnmaims-thai.txt"
+  },
+
   {
     id: "book-1",
     categoryId: "book",
-    group: "SYNTARCH",
-    title: "ได้โปรดช่วยบริษัทด้วยค่ะ",
+    group: "ORIGINAL COMIC",
+    title: "[BOOK SAMPLE] Fixing ASCI - ได้โปรดช่วยบริษัทด้วยค่ะ",
+    caption: "CEO สุดเนี้ยบต้องมากอบกู้บริษัท (ในร่างหญิงสาว) แสนยุ่งเหยิง",
     cover: "picture/FixingASCI_cover.webp",
-    synopsis: "เรื่องย่อประมาณ 4 บรรทัดของเล่มนี้ เล่าถึงจุดเริ่มต้นของพื้นที่เก็บข้อมูลและตัวละครหลักที่ต้องรับมือกับความทรงจำเก่า สามารถใส่ข้อความยาวพอประมาณให้ตัดบรรทัดได้ตามความกว้างกรอบอ่าน",
+    synopsis: "ในโลกที่บริษัทและองค์กรถูกทำให้มีรูปลักษณ์แบบมนุษย์ แมรี่ หวัง ได้รับการแต่งตั้งเป็น CEO ของบริษัท ASCI ที่กำลังจะล้มละลาย แถมร่างสถิตของบริษัทเองก็ยังมีสภาพเกินจะเยียวยา เธอจะกอบกู้ทั้งผลกำไรและหัวใจของบริษัทแห่งนี้ได้ไหมนะ?",
     pages: [
       "picture/FixingASCI_p00.webp",
       "picture/FixingASCI_p01.webp",
@@ -212,7 +464,32 @@ const works = [
       "picture/FixingASCI_p03.webp",
       "picture/FixingASCI_p04.webp",
     ]
+  },
+  {
+    id: "book-2",
+    categoryId: "book",
+    group: "ORIGINAL COMIC",
+    title: "NYARLATHOTEP",
+    caption: "Silent Short Comic from 2020 (Full story)",
+    cover: "picture/NRcover.webp",
+    synopsis: "การ์ตูนเงียบที่วาดเทสมือก่อนทำงานส่งประกวดค่ะ แต่ชอบอันนี้มากกว่าอันที่ส่งประกวดอีก ตอนนั้นโพสต์ไปแล้วแมสมาก กลับมาดูแล้วเขินน",
+    pages: [
+      "picture/NRcover.webp",
+      "picture/NR1.webp",
+      "picture/NR2.webp",
+      "picture/NR3.webp",
+      "picture/NR4.webp",
+      "picture/NR5.webp",
+      "picture/NR6.webp",
+      "picture/NR7.webp",
+      "picture/NR8.webp",
+      "picture/NR9.webp",
+      "picture/NR10.webp",
+      "picture/NR11.webp",
+      "picture/NR12.webp",
+    ]
   }
+
 ];
 
 // 2. อ้างอิง DOM + State
@@ -395,9 +672,11 @@ function renderCategoryWorks(categoryId) {
       const card = document.createElement("article");
 
       if (isCharacter) {
-        card.className = "card card--character";
+      card.className = "card card--character";
         card.innerHTML = `
-          <img class="char-avatar" src="${item.cover}" alt="${escapeHtml(item.title)}">
+          <div class="char-avatar-frame">
+            <img class="char-avatar" src="${item.cover}" alt="${escapeHtml(item.title)}">
+          </div>
           <div class="card-body">
             <h3 class="card-title">${escapeHtml(item.title)}</h3>
             <p class="char-caption">${escapeHtml(item.caption ?? "")}</p>
@@ -411,11 +690,15 @@ function renderCategoryWorks(categoryId) {
         `;
       } else {
         card.className = "card";
+        const captionHtml = item.caption
+          ? `<p class="card-caption">${escapeHtml(item.caption)}</p>`
+          : "";
         card.innerHTML = `
           <img src="${item.cover}" alt="${escapeHtml(item.title)}">
           <div class="card-body">
             <span class="card-type">${escapeHtml(cat.title)}</span>
             <h3 class="card-title">${escapeHtml(item.title)}</h3>
+            ${captionHtml}
           </div>
         `;
       }
@@ -460,6 +743,7 @@ async function openReader(item) {
   }
 
   if (!hasPages) {
+    readerEl.classList.remove("is-book-spread");
     readerContentEl.innerHTML = `
       <div class="reader-stage is-media">
         <img src="${item.cover}" alt="${escapeHtml(item.title)}">
@@ -503,16 +787,28 @@ async function openReader(item) {
     pageIndex = Math.max(0, Math.min(pageIndex, total - 1));
 
     stageEl.classList.toggle("is-spread", spreadMode);
+    const isBookSpread = item.categoryId === "book" && spreadMode;
+readerEl.classList.toggle("is-book-spread", isBookSpread);
     singleBtn.setAttribute("aria-pressed", String(!spreadMode));
     spreadBtn.setAttribute("aria-pressed", String(spreadMode));
 
     if (spreadMode) {
       const rightIndex = pageIndex + 1 < total ? pageIndex + 1 : null;
       stageEl.innerHTML = `
-        <img src="${item.pages[pageIndex]}" alt="${escapeHtml(item.title)} หน้า ${pageIndex + 1}">
+        <img
+          src="${item.pages[pageIndex]}"
+          alt="${escapeHtml(item.title)} หน้า ${pageIndex + 1}"
+          data-side="left"
+          data-page-index="${pageIndex}"
+        >
         ${
           rightIndex !== null
-            ? `<img src="${item.pages[rightIndex]}" alt="${escapeHtml(item.title)} หน้า ${rightIndex + 1}">`
+            ? `<img
+                src="${item.pages[rightIndex]}"
+                alt="${escapeHtml(item.title)} หน้า ${rightIndex + 1}"
+                data-side="right"
+                data-page-index="${rightIndex}"
+              >`
             : ""
         }
       `;
@@ -525,7 +821,12 @@ async function openReader(item) {
       nextBtn.disabled = rightIndex === null || rightIndex >= total - 1;
     } else {
       stageEl.innerHTML = `
-        <img src="${item.pages[pageIndex]}" alt="${escapeHtml(item.title)} หน้า ${pageIndex + 1}">
+        <img
+          src="${item.pages[pageIndex]}"
+          alt="${escapeHtml(item.title)} หน้า ${pageIndex + 1}"
+          data-side="single"
+          data-page-index="${pageIndex}"
+        >
       `;
       indicatorEl.textContent = `หน้า ${pageIndex + 1} / ${total}`;
       prevBtn.disabled = pageIndex === 0;
@@ -553,6 +854,40 @@ async function openReader(item) {
     renderPages();
   });
 
+  spreadBtn.addEventListener("click", () => {
+    spreadMode = true;
+    pageIndex = Math.floor(pageIndex / 2) * 2; // เช่น หน้า 2 (index 1) -> หน้า 1 (index 0)
+    renderPages();
+  });
+
+stageEl.addEventListener("click", (event) => {
+    const imgEl = event.target.closest("img");
+    if (!imgEl) return;
+
+    const total = item.pages.length;
+
+    if (!spreadMode) {
+      if (pageIndex < total - 1) {
+        pageIndex += 1;
+        renderPages();
+      }
+      return;
+    }
+
+    const side = imgEl.dataset.side;
+    if (side === "left") {
+      if (pageIndex > 0) {
+        pageIndex -= 2;
+        renderPages();
+      }
+    } else if (side === "right") {
+      if (pageIndex + 2 < total) {
+        pageIndex += 2;
+        renderPages();
+      }
+    }
+  });
+
   renderPages();
   readerEl.showModal();
 }
@@ -560,10 +895,13 @@ async function openReader(item) {
 // 6. Events & Init
 backBtnEl.addEventListener("click", renderCategories);
 closeBtnEl.addEventListener("click", () => readerEl.close());
+readerEl.addEventListener("close", () => {
+  readerEl.classList.remove("is-book-spread");
+});
 
 // 7. ส่วนท้าย
 const homeFooterNote = {
-  file: "stories/home-intro.txt",
+  file: "stories/home-footer-note.txt",
   text: ""
 };
 
@@ -681,3 +1019,4 @@ clearSearchBtnEl.addEventListener("click", () => {
   if (activeCategoryId) renderCategoryWorks(activeCategoryId);
   else renderCategories();
 });
+
