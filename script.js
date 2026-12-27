@@ -9,27 +9,27 @@ const categories = [
     id: "illustration",
     title: "ILLUSTRATIONS",
     subtitle: "แกลเลอรีภาพวาดและสเก็ตช์",
-    cover: "picture/cat1.jpg",
+    cover: "picture/cat1.webp",
     introText: "ภาพวาด"
   },
   {
     id: "characters",
     title: "CHARACTERS",
     subtitle: "ตัวละคร",
-    cover: "picture/cat2.jpg",
+    cover: "picture/cat2.webp",
     introText: "ข้อมูลตัวละคร"
   },
   {
     id: "story",
     title: "STORIES",
     subtitle: "เรื่องสั้น บทความ และบันทึกตัวละคร",
-    cover: "picture/cat3.jpg"
+    cover: "picture/cat3.webp"
   },
   {
     id: "book",
     title: "COMICS",
     subtitle: "หน้าหนังสือ คอมมิก และอาร์ตบุ๊ก",
-    cover: "picture/cat4.jpg"
+    cover: "picture/cat4.webp"
   }
 ];
 
@@ -195,7 +195,7 @@ const works = [
     categoryId: "story",
     group: "เรื่องสั้นซีรีส์ NETHER VALLEY",
     title: "Part1: คู่มือการทำงานในโรงไฟฟ้าเนเธอร์แวลลีย์",
-    cover: "picture/nether1.jpg",
+    cover: "picture/nether1.webp",
     bodyFile: "stories/nether-valley1.txt"
   },
   {
